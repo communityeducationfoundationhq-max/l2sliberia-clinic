@@ -1,0 +1,33 @@
+{
+  "name": "l2sliberia-clinic",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Letters to Strangers Liberia - Digital Mental Health Clinic and Clinic Management System (Phase 1: Foundation)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/api.test.mjs",
+    "local": "node scripts/local-server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "bcryptjs": "^3.0.3",
+    "otpauth": "^9.6.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@netlify/vite-plugin": "^3.1.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "pg": "^8.23.1",
+    "vite": "^8.4.1"
+  }
+}
