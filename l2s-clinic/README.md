@@ -23,7 +23,7 @@ shared/consents.js             Consent and privacy wording shown to patients (RE
 src/                           The website (React): patient app and staff screens.
 tests/                         20 automated tests that run the API against a real Postgres database.
 scripts/local-server.mjs       Optional: run everything on your computer without a Netlify account.
-netlify.toml                   Netlify build settings, security headers, page routing.
+../netlify.toml                Netlify build settings, security headers, page routing.
 ```
 
 ---
@@ -34,17 +34,19 @@ netlify.toml                   Netlify build settings, security headers, page ro
 
 ### A. From GitHub (recommended: every change deploys itself)
 
-1. Create a new **private** repository on GitHub and upload the contents of this folder (not the `node_modules` folder).
+1. Keep `netlify.toml` at the repository root and the app in `l2s-clinic/` (without `node_modules`).
 2. In Netlify: **Add new project → Import an existing project → GitHub**, and choose the repository.
-   Netlify reads `netlify.toml`, so the build settings fill themselves in (`npm run build`, publish `dist`).
+   The root `netlify.toml` sets `l2s-clinic` as the base directory. The build command installs dependencies from the lockfile, including Vite and its plugins, before building. Netlify then publishes `l2s-clinic/dist` and deploys `l2s-clinic/netlify/functions`.
 3. Before the first deploy, open **Project configuration → Environment variables** and add the variables in the table below.
 4. Click **Deploy**. Netlify creates the database and runs the migrations before the site goes live.
 5. Check **Data & Storage → Database** in your Netlify project. If Netlify asks you to connect the database to a Neon account, do it so the data is kept permanently.
 
 ### B. From your computer with the Netlify CLI
 
+Run these commands from the repository root:
+
 ```bash
-npm install
+npm --prefix l2s-clinic install
 npm install -g netlify-cli
 netlify login
 netlify init                # create or link the Netlify project
