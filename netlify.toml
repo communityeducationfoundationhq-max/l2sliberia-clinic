@@ -1,7 +1,8 @@
 # Netlify configuration for the L2SLiberia Digital Mental Health Clinic.
 
 [build]
-  command = "npm run build"
+  base = "l2s-clinic"
+  command = "npm ci --include=dev && npm run build"
   publish = "dist"
 
 [build.environment]
